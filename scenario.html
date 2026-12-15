@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>토론 배틀 | AI와 토론하기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 상단 메뉴 -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">D</span>
+            <span>AI와 토론하기</span>
+        </a>
+
+        <a href="index.html" class="nav-link">홈으로 돌아가기</a>
+    </header>
+
+    <!-- 토론 화면 -->
+    <main class="battle-container">
+
+        <section class="battle-header">
+            <span class="eyebrow">SCENARIO 001 · DEBATE BATTLE</span>
+            <h1>🏪 편의점 점원 vs 진상 손님</h1>
+            <p>손님의 불만을 듣고 논리적으로 상황을 해결해 보세요.</p>
+        </section>
+
+        <!-- 점수 및 시간 -->
+        <section class="battle-status">
+
+            <div class="status-card">
+                <span>현재 점수</span>
+                <strong id="currentScore">50점</strong>
+            </div>
+
+            <div class="status-card">
+                <span>남은 시간</span>
+                <strong id="remainingTime">10:00</strong>
+            </div>
+
+        </section>
+
+        <!-- 채팅 영역 -->
+        <section class="chat-container">
+
+            <div class="chat-header">
+                <div>
+                    <strong>AI 손님</strong>
+                    <span>상대방과 토론 중</span>
+                </div>
+                <span class="ai-status">● 대기 중</span>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+
+                <div class="chat-message ai-message">
+                    <span class="speaker">AI 손님</span>
+                    <p>
+                        저기요! 제가 방금 산 음료가 생각했던 맛이 아닌데
+                        환불해 주셔야 하는 거 아닌가요?
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- 답변 입력 -->
+            <div class="chat-input-area">
+                <textarea
+                    id="userMessage"
+                    placeholder="손님의 주장에 대한 답변을 입력해 보세요."
+                ></textarea>
+
+                <button id="sendMessage" type="button">
+                    답변 전송 →
+                </button>
+            </div>
+
+        </section>
+
+        <!-- 최종 평가 결과 화면 -->
+<section id="resultScreen" class="result-screen" hidden>
+
+    <div class="result-header">
+        <span class="eyebrow">DEBATE BATTLE · RESULT</span>
+
+        <h1 id="resultTitle">토론 결과</h1>
+
+        <p id="resultDescription">
+            토론이 종료되었습니다.
+        </p>
+    </div>
+
+    <!-- 최종 점수 -->
+    <div class="final-score-card">
+        <span>최종 점수</span>
+        <strong id="finalScore">50점</strong>
+        <p id="resultStatus">토론 결과</p>
+    </div>
+    <!-- 토론 기록 -->
+<div class="battle-statistics">
+    <h2>토론 기록</h2>
+
+    <div class="statistics-item">
+        <span>토론 소요 시간</span>
+        <strong id="battleDuration">00분 00초</strong>
+    </div>
+
+    <div class="statistics-item">
+        <span>시작 점수</span>
+        <strong>50점</strong>
+    </div>
+
+    <div class="statistics-item">
+        <span>답변 획득 점수</span>
+        <strong id="earnedScore">+0점</strong>
+    </div>
+
+    <div class="statistics-item">
+        <span>시간 감점</span>
+        <strong id="timePenalty">-0점</strong>
+    </div>
+</div>
+
+    <!-- 항목별 평가 -->
+   <div class="category-result">
+    <h2>항목별 평가</h2>
+
+    <div class="category-item">
+        <span>논리적 주장</span>
+        <strong id="logicScore">0점</strong>
+    </div>
+    <div class="category-bar">
+        <div id="logicBar" class="category-bar-fill"></div>
+    </div>
+
+    <div class="category-item">
+        <span>근거의 구체성</span>
+        <strong id="evidenceScore">0점</strong>
+    </div>
+    <div class="category-bar">
+        <div id="evidenceBar" class="category-bar-fill"></div>
+    </div>
+
+    <div class="category-item">
+        <span>논리적 반박</span>
+        <strong id="rebuttalScore">0점</strong>
+    </div>
+    <div class="category-bar">
+        <div id="rebuttalBar" class="category-bar-fill"></div>
+    </div>
+
+    <div class="category-item">
+        <span>현실적인 해결책</span>
+        <strong id="solutionScore">0점</strong>
+    </div>
+    <div class="category-bar">
+        <div id="solutionBar" class="category-bar-fill"></div>
+    </div>
+</div>
+
+    <!-- 다시 도전하기 -->
+    <button id="restartBattle" type="button">
+        다시 도전하기
+    </button>
+
+</section>
+
+        <p class="battle-notice">
+    제한 시간은 10분이며, 토론 종료 후 최종 평가가 진행됩니다.
+</p>
+
+<div class="battle-end-area">
+    <button id="endDebate" type="button">
+        토론 종료하기
+    </button>
+</div>
+
+    </main>
+        <script src="scenario.js"></script>
+</body>
+</html>
